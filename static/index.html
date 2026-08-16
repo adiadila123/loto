@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Lotto Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1><span id="game-title-country">UK</span> Lotto <span class="highlight">Analytics</span></h1>
+            <p>Advanced frequency tracking and historical insights.</p>
+            
+            <div class="game-switcher" style="margin-top: 2rem; display: flex; justify-content: center; gap: 1rem;">
+                <button class="switcher-btn active" onclick="switchGame('uk', this)">🇬🇧 UK Lotto</button>
+                <button class="switcher-btn" onclick="switchGame('ie', this)">🇮🇪 Irish Lotto</button>
+                <button class="switcher-btn" onclick="switchGame('em', this)">🇪🇺 EuroMillions</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="stats-overview">
+                <div class="glass-card stat-card">
+                    <h3>Total Draws Analyzed</h3>
+                    <div id="total-draws" class="big-number">--</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3>🔥 Hottest Numbers</h3>
+                    <div id="hot-numbers" class="number-row">
+                        <div class="skeleton-ball"></div>
+                        <div class="skeleton-ball"></div>
+                        <div class="skeleton-ball"></div>
+                        <div class="skeleton-ball"></div>
+                        <div class="skeleton-ball"></div>
+                        <div class="skeleton-ball"></div>
+                    </div>
+                </div>
+                <div class="glass-card stat-card">
+                    <h3>❄️ Coldest Numbers</h3>
+                    <div id="cold-numbers" class="number-row">
+                        <div class="skeleton-ball"></div>
+                        <div class="skeleton-ball"></div>
+                        <div class="skeleton-ball"></div>
+                        <div class="skeleton-ball"></div>
+                        <div class="skeleton-ball"></div>
+                        <div class="skeleton-ball"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="smart-generator-section glass-card" style="margin-bottom: 3rem; text-align: center;">
+                <h2>🧠 A.I. Smart Ticket Generator</h2>
+                <p style="color: #94a3b8; margin-bottom: 1.5rem;">Applies statistical filters (Gauss curve sum, Even/Odd balance, Hot/Cold/Overdue mix) to generate optimized combinations.</p>
+                
+                <div class="strategy-selector" style="margin-bottom: 2rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                    <label class="radio-btn">
+                        <input type="radio" name="strategy" value="jackpot" checked>
+                        <span>🎯 Jackpot (6 Balls - Lottoland)</span>
+                    </label>
+                    <label class="radio-btn">
+                        <input type="radio" name="strategy" value="tactical">
+                        <span>⚔️ Tactical (3 Balls - Betfred)</span>
+                    </label>
+                </div>
+
+                <button id="generate-btn" class="glow-button">Generate Smart Ticket</button>
+                
+                <div id="smart-ticket-display" class="number-row" style="justify-content: center; margin-top: 2rem; min-height: 50px;">
+                    <!-- Balls will appear here -->
+                </div>
+                
+                <div id="smart-ticket-stats" class="stats-mini" style="display: none; margin-top: 2rem; text-align: left; background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 10px; display: flex; flex-direction: column; align-items: center;">
+                    <!-- Stats will appear here -->
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="glass-card chart-container">
+                    <h2>Main Balls Frequency</h2>
+                    <canvas id="mainFreqChart"></canvas>
+                </div>
+            </div>
+
+            <div class="recent-draws">
+                <div class="glass-card">
+                    <h2>Recent Draws</h2>
+                    <div class="table-responsive">
+                        <table id="recent-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Ball 1</th>
+                                    <th>Ball 2</th>
+                                    <th>Ball 3</th>
+                                    <th>Ball 4</th>
+                                    <th>Ball 5</th>
+                                    <th>Ball 6</th>
+                                    <th>Bonus</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="upload-section glass-card" style="margin-top: 3rem; text-align: center; border: 1px dashed rgba(255,255,255,0.2);">
+            <h3 style="color: #cbd5e1; margin-bottom: 1rem;">🔄 Manual Data Import</h3>
+            <p style="color: #94a3b8; margin-bottom: 1.5rem; font-size: 0.9rem;">Keep your statistics perfectly up to date by uploading the official CSV files here. The system will automatically ignore duplicates.</p>
+            <form id="upload-form" style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                <input type="file" id="csv-file" accept=".csv" required style="color: #94a3b8; background: rgba(0,0,0,0.2); padding: 0.5rem; border-radius: 8px;">
+                <button type="submit" class="glow-button" style="font-size: 0.9rem; padding: 0.6rem 1.2rem;">Upload & Sync Data</button>
+            </form>
+            <div id="upload-status" style="margin-top: 1rem; font-size: 0.9rem; font-weight: bold;"></div>
+        </div>
+        
+        <footer>
+            <p>Data powered by local SQLite database. Not affiliated with the official UK National Lottery.</p>
+        </footer>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

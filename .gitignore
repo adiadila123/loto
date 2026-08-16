@@ -1,0 +1,23 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE files
+.idea/
+.vscode/
+.DS_Store
+
+# Scraper HTML test dumps & debug logs
+debug.txt
+em_history.html
+em_test.html
+ie_lotto.html
+irish_test.html
+scraper_test.html
